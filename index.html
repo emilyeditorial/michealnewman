@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Michael Newman — The Reader Circle</title>
+<meta name="description" content="The official reader community of author Michael Newman. Annotated editions, live salons, and 12,000+ readers across 96 countries.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces/900.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-sans/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-sans/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-sans/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-mono/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-mono/700.css">
+<style>
+:root{
+  --paper:#f5efe3; --paper2:#ece3d2; --ink:#1a1510; --ink2:#26201a; --ink3:#332b22;
+  --terra:#b6482b; --terra-d:#93361f; --gold:#b98a3a; --sage:#5d6b57; --plum:#6b4a5e;
+  --line:rgba(26,21,16,.16); --line-l:rgba(245,239,227,.16);
+  --serif:'Fraunces',Georgia,serif; --sans:'Instrument Sans',system-ui,sans-serif; --mono:'Space Mono',monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:var(--terra);color:var(--paper)}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;background:none;border:none;color:inherit}
+:focus-visible{outline:2px solid var(--terra);outline-offset:3px;border-radius:2px}
+section{scroll-margin-top:90px}
+
+/* ---------- chrome ---------- */
+.noise{position:fixed;inset:0;z-index:200;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--terra);transform-origin:0 50%;transform:scaleX(0);z-index:300}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;transition:background .4s,box-shadow .4s,border-color .4s;border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(245,239,227,.9);backdrop-filter:blur(12px);border-color:var(--line)}
+.nav-in{max-width:1280px;margin:0 auto;padding:18px 32px;display:flex;align-items:center;gap:32px}
+.logo{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:.01em}
+.logo-mark{width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-family:var(--serif);font-size:14px;font-weight:700;letter-spacing:.05em;transition:background .3s,transform .5s var(--ease)}
+.logo:hover .logo-mark{background:var(--terra);transform:rotate(-8deg)}
+.nav-links{display:flex;gap:28px;margin-left:auto;font-size:13.5px;font-weight:500;letter-spacing:.04em}
+.nav-links a{position:relative;padding:4px 0;opacity:.85}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:0;height:1.5px;width:100%;background:var(--terra);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+.nav-links a:hover::after{transform:scaleX(1);transform-origin:left}
+.nav-cta{margin-left:8px}
+.burger{display:none;margin-left:auto;flex-direction:column;gap:5px;padding:6px}
+.burger span{width:22px;height:2px;background:var(--ink);transition:transform .3s,opacity .3s}
+body.menu-open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+body.menu-open .burger span:nth-child(2){opacity:0}
+body.menu-open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{position:fixed;top:70px;left:16px;right:16px;background:var(--ink);color:var(--paper);border-radius:16px;padding:28px;z-index:99;display:none;flex-direction:column;gap:4px;box-shadow:0 30px 60px -20px rgba(0,0,0,.4)}
+.mobile-menu a{font-family:var(--serif);font-size:22px;padding:10px 4px;border-bottom:1px solid var(--line-l)}
+.mobile-menu a:last-child{border:none}
+body.menu-open .mobile-menu{display:flex}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);border-radius:999px;padding:15px 28px;font-size:14px;font-weight:600;letter-spacing:.03em;transition:background .3s,transform .3s var(--ease),box-shadow .3s;box-shadow:0 1px 0 rgba(26,21,16,.2)}
+.btn .arr{transition:transform .3s var(--ease)}
+.btn:hover{background:var(--terra);transform:translateY(-2px);box-shadow:0 14px 28px -14px rgba(182,72,43,.6)}
+.btn:hover .arr{transform:translateX(4px)}
+.btn-ghost{display:inline-flex;align-items:center;gap:10px;padding:15px 6px;font-size:14px;font-weight:600;letter-spacing:.03em;border-bottom:1.5px solid var(--ink);transition:color .3s,border-color .3s,gap .3s}
+.btn-ghost:hover{color:var(--terra);border-color:var(--terra);gap:16px}
+.btn-paper{background:var(--paper);color:var(--ink)}
+.btn-paper:hover{background:var(--gold)}
+
+/* ---------- shared ---------- */
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+.kick{font-family:var(--mono);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--terra);display:flex;align-items:center;gap:14px}
+.kick .rule{width:44px;height:1px;background:var(--terra);opacity:.6}
+.s-head{margin-bottom:56px}
+.s-row{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-top:18px;flex-wrap:wrap}
+.s-title{font-family:var(--serif);font-weight:600;font-size:clamp(32px,4.4vw,56px);line-height:1.05;letter-spacing:-.01em;max-width:14em}
+.s-lede{max-width:44ch;font-size:16px;color:var(--ink3);opacity:.85}
+.dark .s-lede{color:var(--paper);opacity:.75}
+
+/* reveal */
+[data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease) var(--d,0s),transform .9s var(--ease) var(--d,0s)}
+[data-reveal].in{opacity:1;transform:none}
+.rl{display:block;overflow:hidden}
+.rl>span{display:block;transform:translateY(115%);transition:transform 1s var(--ease) var(--d,0s)}
+.in .rl>span,.in.rl>span{transform:none}
+
+/* ---------- hero ---------- */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;position:relative;padding-top:110px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;flex:1}
+.hero-kick{margin-bottom:28px}
+.hero-title{font-family:var(--serif);font-weight:900;font-size:clamp(52px,7.4vw,104px);line-height:.98;letter-spacing:-.02em}
+.hero-title em{font-style:italic;font-weight:400;color:var(--terra)}
+.hero-sub{margin:28px 0 36px;max-width:47ch;font-size:17px;color:var(--ink3)}
+.hero-actions{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.hero-members{display:flex;align-items:center;gap:16px;margin-top:40px}
+.avs{display:flex}
+.av{width:38px;height:38px;border-radius:50%;border:2.5px solid var(--paper);display:grid;place-items:center;font-family:var(--mono);font-size:11px;color:var(--paper);margin-left:-10px}
+.av:first-child{margin-left:0}
+.hero-members p{font-size:13px;color:var(--ink3)}
+.hero-members strong{font-weight:600}
+
+.scatter{position:relative;height:620px}
+.stamp{position:absolute;top:6px;left:2%;width:128px;height:128px;z-index:6;animation:spin 32s linear infinite}
+.stamp text{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;fill:var(--terra)}
+.stamp .fleur{font-family:var(--serif);font-size:30px;fill:var(--ink)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pcard{position:absolute;will-change:transform;transition:transform .4s ease-out}
+.pcard-in{transition:transform .5s var(--ease),box-shadow .5s;box-shadow:0 34px 60px -22px rgba(26,21,16,.45);border-radius:4px 10px 10px 4px;position:relative}
+.pcard-in::after{content:'';position:absolute;left:0;top:0;bottom:0;width:7px;background:linear-gradient(90deg,rgba(255,255,255,.55),rgba(255,255,255,0));border-radius:4px 0 0 4px;pointer-events:none}
+.pcard:hover .pcard-in{transform:rotate(0deg) translateY(-12px) scale(1.03);box-shadow:0 44px 70px -22px rgba(26,21,16,.55);z-index:20}
+.pcard img{border-radius:4px 10px 10px 4px}
+.pc1{top:4%;left:26%;width:46%;z-index:5}.pc1 .pcard-in{transform:rotate(3deg)}
+.pc2{top:0;left:0;width:36%;z-index:4}.pc2 .pcard-in{transform:rotate(-8deg)}
+.pc3{top:42%;left:2%;width:34%;z-index:3}.pc3 .pcard-in{transform:rotate(6deg)}
+.pc4{top:48%;left:60%;width:34%;z-index:2}.pc4 .pcard-in{transform:rotate(-5deg)}
+.pc-tag{position:absolute;bottom:-14px;left:50%;transform:translateX(-50%) rotate(-2deg);background:var(--gold);color:var(--ink);font-family:var(--mono);font-size:10px;letter-spacing:.14em;padding:6px 12px;border-radius:3px;white-space:nowrap;box-shadow:0 6px 14px -6px rgba(0,0,0,.35)}
+
+.hero-stats{border-top:1px solid var(--line);margin-top:64px}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:30px 32px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:none;padding-left:0}
+.stat-num{font-family:var(--serif);font-weight:700;font-size:clamp(28px,3vw,44px);letter-spacing:-.01em}
+.stat-num sup{color:var(--terra);font-size:.5em}
+.stat-lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink3);opacity:.75;margin-top:4px}
+.scroll-hint{position:absolute;left:32px;bottom:150px;display:flex;flex-direction:column;align-items:center;gap:10px;font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:var(--ink3);writing-mode:vertical-rl}
+.scroll-hint::after{content:'';width:1px;height:52px;background:var(--ink);animation:drip 2s var(--ease) infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- ticker ---------- */
+.ticker{background:var(--ink);color:var(--paper);overflow:hidden;padding:16px 0;border-block:1px solid var(--ink)}
+.ticker-track{display:flex;gap:56px;width:max-content;animation:tick 30s linear infinite;font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker-track .fl{color:var(--gold)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ---------- shelf ---------- */
+.shelf-sec{padding:120px 0 90px}
+.shelf-nav{display:flex;gap:10px}
+.shelf-btn{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:17px;transition:background .3s,color .3s,transform .2s}
+.shelf-btn:hover{background:var(--ink);color:var(--paper);transform:translateY(-2px)}
+.shelf{display:flex;gap:28px;overflow-x:auto;padding:10px 4px 34px;scroll-snap-type:x mandatory;cursor:grab;scrollbar-width:none}
+.shelf::-webkit-scrollbar{display:none}
+.shelf.dragging{cursor:grabbing;scroll-snap-type:none}
+.book{flex:0 0 262px;scroll-snap-align:start}
+.book-cover{position:relative;overflow:hidden;border-radius:4px 10px 10px 4px;box-shadow:0 24px 44px -18px rgba(26,21,16,.4);transition:transform .5s var(--ease),box-shadow .5s}
+.book:hover .book-cover{transform:translateY(-8px) rotate(-1deg);box-shadow:0 36px 56px -18px rgba(26,21,16,.5)}
+.book-cover img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform 6s var(--ease)}
+.book:hover .book-cover img{transform:scale(1.07)}
+.badge{position:absolute;top:14px;left:-4px;background:var(--terra);color:var(--paper);font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;padding:6px 12px;border-radius:0 3px 3px 0;box-shadow:0 6px 12px -4px rgba(0,0,0,.3)}
+.badge.gold{background:var(--gold);color:var(--ink)}
+.book-meta{padding-top:18px}
+.book-title{font-family:var(--serif);font-weight:600;font-size:20px;line-height:1.2}
+.book-info{display:flex;gap:10px;align-items:center;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);opacity:.8;margin-top:8px}
+.book-info .dot{width:3px;height:3px;border-radius:50%;background:var(--terra)}
+.book-link{display:inline-flex;gap:8px;margin-top:12px;font-size:13px;font-weight:600;color:var(--terra);border-bottom:1px solid transparent;transition:border-color .3s,gap .3s}
+.book-link:hover{border-color:var(--terra);gap:14px}
+.shelf-progress{height:2px;background:var(--line);border-radius:2px;overflow:hidden}
+.shelf-progress i{display:block;height:100%;width:12%;background:var(--terra);transition:width .2s}
+
+/* ---------- author ---------- */
+.author-sec{background:var(--paper2);padding:120px 0;border-block:1px solid var(--line)}
+.author-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px}
+.a-sticky{position:sticky;top:110px;align-self:start}
+.a-frame{position:relative;padding:14px;background:var(--paper);border:1px solid var(--line);box-shadow:0 30px 60px -25px rgba(26,21,16,.35)}
+.a-frame::before,.a-frame::after{content:'';position:absolute;width:88px;height:26px;background:rgba(185,138,58,.35);transform:rotate(-4deg)}
+.a-frame::before{top:-12px;left:-24px;transform:rotate(-40deg)}
+.a-frame::after{bottom:-12px;right:-24px;transform:rotate(-40deg)}
+.a-frame .kb{overflow:hidden}
+.a-frame img{width:100%;aspect-ratio:4/5;object-fit:cover;animation:kb 14s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.09) translate(-1.5%,1.5%)}}
+.a-cap{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3);padding-top:14px}
+.a-bio p{font-size:17px;color:var(--ink2);margin-bottom:22px;max-width:58ch}
+.a-bio p:first-of-type::first-letter{font-family:var(--serif);font-weight:700;font-size:3.4em;float:left;line-height:.85;padding-right:12px;color:var(--terra)}
+.pull{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.4vw,30px);line-height:1.35;color:var(--ink);border-left:3px solid var(--terra);padding-left:28px;margin:40px 0}
+.pull small{display:block;font-family:var(--mono);font-style:normal;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink3);margin-top:14px}
+.timeline{margin-top:48px;border-top:1px solid var(--line)}
+.tl-row{display:grid;grid-template-columns:86px 1fr;gap:24px;padding:20px 0;border-bottom:1px solid var(--line);transition:padding-left .3s var(--ease),background .3s}
+.tl-row:hover{padding-left:12px;background:rgba(245,239,227,.6)}
+.tl-year{font-family:var(--serif);font-weight:700;font-size:20px;color:var(--terra)}
+.tl-row h4{font-family:var(--serif);font-weight:600;font-size:18px}
+.tl-row p{font-size:14px;color:var(--ink3);margin-top:2px}
+.awards{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.award{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:8px 16px;transition:background .3s,color .3s,border-color .3s}
+.award:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+/* ---------- circle ---------- */
+.circle-sec{padding:130px 0}
+.circle-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:80px}
+.c-sticky{position:sticky;top:110px;align-self:start}
+.c-sticky .s-title{margin-top:18px}
+.c-sticky p{margin:22px 0 32px;max-width:40ch;color:var(--ink3)}
+.feat{display:grid;grid-template-columns:70px 1fr;gap:26px;padding:34px 10px;border-top:1px solid var(--line);transition:background .35s,padding-left .35s var(--ease)}
+.feat:last-child{border-bottom:1px solid var(--line)}
+.feat:hover{background:var(--paper2);padding-left:24px}
+.feat-no{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--terra);padding-top:6px}
+.feat h3{font-family:var(--serif);font-weight:600;font-size:24px;margin-bottom:8px}
+.feat p{font-size:15px;color:var(--ink3);max-width:52ch}
+.feat-tags{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.feat-tags span{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;background:rgba(26,21,16,.07);padding:5px 11px;border-radius:3px}
+
+/* ---------- banner ---------- */
+.banner{position:relative;height:480px;overflow:hidden}
+.banner img{width:100%;height:100%;object-fit:cover;animation:kb 16s ease-in-out infinite alternate}
+.banner::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(26,21,16,.78),rgba(26,21,16,.05) 55%)}
+.banner-card{position:absolute;left:0;right:0;bottom:0;z-index:2}
+.banner-in{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding-bottom:44px;flex-wrap:wrap}
+.banner .kick{color:var(--gold)}
+.banner .kick .rule{background:var(--gold)}
+.banner h3{font-family:var(--serif);font-weight:600;font-size:clamp(26px,3.4vw,44px);color:var(--paper);margin-top:12px}
+.banner p{color:rgba(245,239,227,.8);max-width:52ch;margin-top:8px}
+
+/* ---------- voices ---------- */
+.voices-sec{padding:130px 0}
+.masonry{columns:3;column-gap:26px}
+.voice{break-inside:avoid;margin-bottom:26px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:32px;transition:transform .4s var(--ease),box-shadow .4s}
+.voice:hover{transform:translateY(-6px);box-shadow:0 26px 44px -22px rgba(26,21,16,.3)}
+.voice q{font-family:var(--serif);font-size:18px;line-height:1.5;quotes:'“' '”'}
+.voice-who{display:flex;align-items:center;gap:12px;margin-top:22px}
+.voice-who .av{margin:0;border-color:var(--paper2)}
+.voice-who b{font-size:13.5px;font-weight:600;display:block}
+.voice-who span{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+.voice.dark{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.voice.dark q{color:var(--paper)}
+.voice.dark .voice-who span{color:rgba(245,239,227,.6)}
+.voice.terra{background:var(--terra);color:var(--paper);border-color:var(--terra)}
+.voice .stars{color:var(--gold);letter-spacing:3px;font-size:13px;margin-bottom:16px}
+
+/* ---------- membership ---------- */
+.member-sec{background:var(--ink);color:var(--paper);padding:130px 0}
+.member-sec .kick{color:var(--gold)}
+.member-sec .kick .rule{background:var(--gold)}
+.bill-toggle{display:flex;align-items:center;gap:16px;font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+.switch{width:56px;height:30px;border-radius:999px;border:1px solid var(--line-l);position:relative;transition:background .3s}
+.switch i{position:absolute;top:4px;left:4px;width:20px;height:20px;border-radius:50%;background:var(--paper);transition:transform .35s var(--ease)}
+.switch.on{background:var(--terra);border-color:var(--terra)}
+.switch.on i{transform:translateX(26px)}
+.save-chip{background:var(--gold);color:var(--ink);padding:4px 10px;border-radius:3px;font-size:9.5px}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:64px;align-items:stretch}
+.tier{border:1px solid var(--line-l);border-radius:18px;padding:40px 34px;display:flex;flex-direction:column;position:relative;transition:transform .4s var(--ease),border-color .4s;background:rgba(245,239,227,.03)}
+.tier:hover{transform:translateY(-8px);border-color:rgba(245,239,227,.4)}
+.tier.featured{background:var(--paper);color:var(--ink);border-color:var(--paper);transform:translateY(-16px)}
+.tier.featured:hover{transform:translateY(-24px)}
+.tier-flag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--terra);color:var(--paper);font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;padding:6px 16px;border-radius:999px;white-space:nowrap}
+.tier h3{font-family:var(--serif);font-weight:600;font-size:26px}
+.tier-desc{font-size:13.5px;opacity:.7;margin-top:6px}
+.price{display:flex;align-items:baseline;gap:6px;margin:28px 0 4px}
+.price .cur{font-family:var(--serif);font-size:22px}
+.price-num{font-family:var(--serif);font-weight:700;font-size:56px;letter-spacing:-.02em;line-height:1}
+.price-num.flip{animation:flip .45s var(--ease)}
+@keyframes flip{0%{transform:translateY(0);opacity:1}45%{transform:translateY(-14px);opacity:0}55%{transform:translateY(14px);opacity:0}100%{transform:translateY(0);opacity:1}}
+.per{font-family:var(--mono);font-size:11px;letter-spacing:.14em;opacity:.65}
+.bill-note{font-family:var(--mono);font-size:10px;letter-spacing:.12em;opacity:.55;min-height:16px;text-transform:uppercase}
+.tier ul{list-style:none;margin:28px 0 36px;display:flex;flex-direction:column;gap:13px;font-size:14px}
+.tier li{display:flex;gap:12px;align-items:flex-start}
+.tier li::before{content:'✓';color:var(--terra);font-weight:700;flex:0 0 auto}
+.tier .btn{margin-top:auto;justify-content:center}
+.tier.featured .btn{background:var(--ink);color:var(--paper)}
+.tier .btn:hover{background:var(--terra);color:var(--paper)}
+.member-foot{text-align:center;margin-top:52px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.55}
+
+/* ---------- events ---------- */
+.events-sec{padding:130px 0}
+.event{display:grid;grid-template-columns:110px 1fr auto;gap:32px;align-items:center;padding:30px 12px;border-top:1px solid var(--line);transition:background .3s,padding-left .3s var(--ease)}
+.event:last-of-type{border-bottom:1px solid var(--line)}
+.event:hover{background:var(--paper2);padding-left:24px}
+.ev-date{text-align:center;border-right:1px solid var(--line);padding-right:24px}
+.ev-date .m{font-family:var(--mono);font-size:10.5px;letter-spacing:.26em;color:var(--terra)}
+.ev-date .d{font-family:var(--serif);font-weight:700;font-size:40px;line-height:1.1}
+.ev-body h3{font-family:var(--serif);font-weight:600;font-size:22px}
+.ev-meta{display:flex;gap:14px;align-items:center;margin-top:6px;flex-wrap:wrap;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+.ev-tag{background:rgba(182,72,43,.12);color:var(--terra);padding:4px 10px;border-radius:3px}
+.ev-tag.green{background:rgba(93,107,87,.15);color:var(--sage)}
+.rsvp{border:1.5px solid var(--ink);border-radius:999px;padding:12px 26px;font-size:13px;font-weight:600;letter-spacing:.04em;transition:all .3s}
+.rsvp:hover{background:var(--ink);color:var(--paper)}
+.rsvp.reserved{background:var(--sage);border-color:var(--sage);color:var(--paper)}
+
+/* ---------- faq ---------- */
+.faq-sec{background:var(--paper2);padding:130px 0;border-block:1px solid var(--line)}
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;text-align:left;padding:26px 4px;font-family:var(--serif);font-weight:600;font-size:19px;transition:color .3s}
+.faq-q:hover{color:var(--terra)}
+.faq-q .ic{flex:0 0 30px;height:30px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:15px;transition:transform .4s var(--ease),background .3s,color .3s}
+.faq-item.open .ic{transform:rotate(45deg);background:var(--terra);color:var(--paper);border-color:var(--terra)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .5s var(--ease)}
+.faq-a p{padding:0 44px 26px 4px;font-size:15px;color:var(--ink3);max-width:60ch}
+
+/* ---------- join ---------- */
+.join-sec{background:var(--ink);color:var(--paper);padding:140px 0;position:relative;overflow:hidden}
+.join-sec .wm{position:absolute;right:-4%;top:50%;transform:translateY(-50%);font-family:var(--serif);font-weight:900;font-size:38vw;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(245,239,227,.07);pointer-events:none;user-select:none}
+.join-sec .kick{color:var(--gold)}
+.join-sec .kick .rule{background:var(--gold)}
+.join-title{font-family:var(--serif);font-weight:700;font-size:clamp(40px,5.6vw,76px);line-height:1.02;letter-spacing:-.015em;margin-top:20px;max-width:16em}
+.join-title em{font-style:italic;font-weight:400;color:var(--gold)}
+.join-form{display:flex;gap:14px;margin-top:48px;max-width:620px;flex-wrap:wrap}
+.join-form input{flex:1;min-width:260px;background:rgba(245,239,227,.06);border:1px solid var(--line-l);border-radius:999px;padding:17px 26px;color:var(--paper);font-family:var(--sans);font-size:15px;transition:border-color .3s,background .3s}
+.join-form input::placeholder{color:rgba(245,239,227,.4)}
+.join-form input:focus{outline:none;border-color:var(--gold);background:rgba(245,239,227,.1)}
+.join-form.error input{border-color:var(--terra);animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
+.join-err{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--terra);margin-top:12px;min-height:16px}
+.join-perks{display:flex;gap:34px;margin-top:44px;flex-wrap:wrap;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:rgba(245,239,227,.6)}
+.join-perks span::before{content:'❦ ';color:var(--gold)}
+.join-success{display:none;margin-top:48px;align-items:center;gap:24px;border:1px dashed var(--gold);border-radius:16px;padding:32px}
+.join-success.show{display:flex;animation:pop .6s var(--ease)}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+.seal{width:72px;height:72px;flex:0 0 72px;border-radius:50%;background:var(--gold);color:var(--ink);display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:22px;transform:rotate(-8deg)}
+.join-success h4{font-family:var(--serif);font-size:24px;font-weight:600}
+.join-success p{color:rgba(245,239,227,.7);font-size:14px;margin-top:4px}
+
+/* ---------- footer ---------- */
+footer{background:var(--ink);color:var(--paper);border-top:1px solid var(--line-l);padding:80px 0 40px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:56px}
+.foot-brand .logo-mark{width:52px;height:52px;font-size:18px;background:var(--terra)}
+.foot-brand p{color:rgba(245,239,227,.6);font-size:14px;margin-top:18px;max-width:32ch}
+.foot-col h5{font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:22px}
+.foot-col a{display:block;padding:6px 0;font-size:14px;color:rgba(245,239,227,.75);transition:color .3s,padding-left .3s}
+.foot-col a:hover{color:var(--gold);padding-left:6px}
+.foot-bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:70px;padding-top:28px;border-top:1px solid var(--line-l);font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(245,239,227,.45)}
+
+/* ---------- toast ---------- */
+.toast{position:fixed;bottom:28px;left:50%;transform:translate(-50%,80px);background:var(--ink);color:var(--paper);border:1px solid var(--line-l);border-radius:999px;padding:14px 26px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;z-index:400;transition:transform .5s var(--ease);box-shadow:0 20px 40px -12px rgba(0,0,0,.5);white-space:nowrap}
+.toast.show{transform:translate(-50%,0)}
+.toast::before{content:'❦ ';color:var(--gold)}
+
+/* ---------- responsive ---------- */
+@media(max-width:1080px){
+  .masonry{columns:2}
+  .hero-grid{grid-template-columns:1fr;gap:20px}
+  .scatter{height:520px;max-width:640px;margin:0 auto;width:100%}
+  .scroll-hint{display:none}
+  .author-grid,.circle-grid,.faq-grid{grid-template-columns:1fr;gap:56px}
+  .a-sticky,.c-sticky{position:static}
+  .tiers{grid-template-columns:1fr;max-width:520px;margin-left:auto;margin-right:auto}
+  .tier.featured{transform:none}
+}
+@media(max-width:820px){
+  .nav-links,.nav-cta{display:none}
+  .burger{display:flex}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .stat{padding:22px 20px;border-left:none;border-top:1px solid var(--line)}
+  .stat:nth-child(-n+2){border-top:none}
+  .event{grid-template-columns:80px 1fr;row-gap:16px}
+  .ev-date .d{font-size:30px}
+  .event .rsvp{grid-column:2}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .wrap{padding:0 20px}
+  .masonry{columns:1}
+  .scatter{height:440px}
+  .pc1{left:30%;width:56%}.pc2{width:44%}.pc3{width:42%}.pc4{display:none}
+  .foot-grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  [data-reveal]{opacity:1;transform:none}
+  .rl>span{transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="noise" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="logo" href="#top" aria-label="Newman Reader Circle home">
+      <span class="logo-mark">MN</span>
+      <span>Newman <em style="font-style:italic;font-weight:400">Reader Circle</em></span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#shelf">The Shelf</a>
+      <a href="#author">The Author</a>
+      <a href="#circle">The Circle</a>
+      <a href="#events">Salons</a>
+      <a href="#membership">Membership</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn nav-cta" href="#join" style="padding:12px 24px">Join the Circle <span class="arr">→</span></a>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<nav class="mobile-menu" aria-label="Mobile">
+  <a href="#shelf">The Shelf</a>
+  <a href="#author">The Author</a>
+  <a href="#circle">The Circle</a>
+  <a href="#events">Salons</a>
+  <a href="#membership">Membership</a>
+  <a href="#join">Join the Circle →</a>
+</nav>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="kick hero-kick" data-reveal><span class="rule"></span><span>The official reader community · est. 2019</span></div>
+      <h1 class="hero-title" data-reveal>
+        <span class="rl"><span>Read deeper,</span></span>
+        <span class="rl" style="--d:.12s"><span><em id="scrambleWord" data-text="together.">together.</em></span></span>
+      </h1>
+      <p class="hero-sub" data-reveal style="--d:.25s">A living library of 12,000+ readers in 96 countries — meeting monthly over Michael Newman's novels for annotated editions, candle-lit salons, and conversations that run past midnight.</p>
+      <div class="hero-actions" data-reveal style="--d:.35s">
+        <a class="btn" href="#membership">Take your seat <span class="arr">→</span></a>
+        <a class="btn-ghost" href="#shelf">Browse the shelf</a>
+      </div>
+      <div class="hero-members" data-reveal style="--d:.45s">
+        <div class="avs" aria-hidden="true">
+          <span class="av" style="background:var(--terra)">AO</span>
+          <span class="av" style="background:var(--sage)">DK</span>
+          <span class="av" style="background:var(--gold)">PS</span>
+          <span class="av" style="background:var(--plum)">HW</span>
+          <span class="av" style="background:var(--ink)">LM</span>
+        </div>
+        <p><strong>2,314 readers joined this month.</strong> Your margin notes are waiting.</p>
+      </div>
+    </div>
+
+    <div class="scatter" id="scatter" aria-label="Book covers by Michael Newman">
+      <svg class="stamp" viewBox="0 0 128 128" aria-hidden="true">
+        <defs><path id="cir" d="M64,64 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
+        <text><textPath href="#cir">READERS CIRCLE · MICHAEL NEWMAN · EST. 2019 ·&#160;</textPath></text>
+        <text class="fleur" x="64" y="74" text-anchor="middle">❦</text>
+      </svg>
+      <div class="pcard pc1" data-depth="14"><div class="pcard-in">
+        <img src="https://image.qwenlm.ai/public_source/b3e9ffb5-db45-4528-aed5-0b3ed970df22/123d85bac-d8c4-4316-9d08-10c5bf44b108.png" alt="The Glass Meridian book cover" draggable="false">
+        <span class="pc-tag">NEW · DISCUSSING NOW</span>
+      </div></div>
+      <div class="pcard pc2" data-depth="26"><div class="pcard-in">
+        <img src="https://image.qwenlm.ai/public_source/b3e9ffb5-db45-4528-aed5-0b3ed970df22/1659f46bd-9e1f-405d-91ff-5783b5c388ac.png" alt="A Quiet Cartography book cover" draggable="false">
+      </div></div>
+      <div class="pcard pc3" data-depth="20"><div class="pcard-in">
+        <img src="https://image.qwenlm.ai/public_source/b3e9ffb5-db45-4528-aed5-0b3ed970df22/186b3364a-0d9d-4676-9c6f-2b8f99ba14d5.png" alt="Notes from the Long Year book cover" draggable="false">
+      </div></div>
+      <div class="pcard pc4" data-depth="32"><div class="pcard-in">
+        <img src="https://image.qwenlm.ai/public_source/b3e9ffb5-db45-4528-aed5-0b3ed970df22/15419af0d-bd08-4029-8ce3-725c1932860f.png" alt="The Weight of Small Hours book cover" draggable="false">
+      </div></div>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="wrap stats-grid">
+      <div class="stat" data-reveal><div class="stat-num"><span data-count="12480">0</span><sup>+</sup></div><div class="stat-lbl">Members worldwide</div></div>
+      <div class="stat" data-reveal style="--d:.1s"><div class="stat-num"><span data-count="48">0</span></div><div class="stat-lbl">Annotated editions</div></div>
+      <div class="stat" data-reveal style="--d:.2s"><div class="stat-num"><span data-count="312">0</span></div><div class="stat-lbl">Live salons hosted</div></div>
+      <div class="stat" data-reveal style="--d:.3s"><div class="stat-num"><span data-count="96">0</span></div><div class="stat-lbl">Countries reading</div></div>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true">SCROLL</div>
+</section>
+
+<!-- ============ TICKER ============ -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="tickerTrack">
+    <span><span class="fl">❦</span>&#160; The Glass Meridian — out now</span>
+    <span><span class="fl">❦</span>&#160; Next live salon · Sep 4, 7PM ET</span>
+    <span><span class="fl">❦</span>&#160; 12,480 readers strong</span>
+    <span><span class="fl">❦</span>&#160; New annotated edition every month</span>
+    <span><span class="fl">❦</span>&#160; Signed first editions · 250 copies</span>
+    <span><span class="fl">❦</span>&#160; The Margins letter · every Sunday</span>
+  </div>
+</div>
+
+<!-- ============ SHELF ============ -->
+<section class="shelf-sec" id="shelf">
+  <div class="wrap">
+    <div class="s-head" data-reveal>
+      <div class="kick"><span>No. 01</span><span class="rule"></span><span>The Shelf</span></div>
+      <div class="s-row">
+        <h2 class="s-title">Five books. One long conversation.</h2>
+        <div class="shelf-nav">
+          <button class="shelf-btn" id="shelfPrev" aria-label="Scroll shelf left">←</button>
+          <button class="shelf-btn" id="shelfNext" aria-label="Scroll shelf right">→</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="shelf" id="shelfRow">
+      <article class="book" data-reveal>
+        <div class="book-cover"><img src="https://image.qwenlm.ai/public_source/b3e9ffb5-db45-4528-aed5-0b3ed970df22/123d85bac-d8c4-4316-9d08-10c5bf44b108.png" alt="The Glass Meridian cover" draggable="false"><span class="badge">Discussing now</span></div>
+        <div class="book-meta">
+          <h3 class="book-title">The Glass Meridian</h3>
+          <div class="book-info"><span>2026</span><span class="dot"></span><span>Novel</span><span class="dot"></span><span>★ 4.8</span></div>
+          <a class="book-link" href="#events">Open discussion <span>→</span></a>
+        </div>
+      </article>
+      <article class="book" data-reveal style="--d:.08s">
+        <div class="book-cover"><img src="https://image.qwenlm.ai/public_source/b3e9ffb5-db45-4528-aed5-0b3ed970df22/186b3364a-0d9d-4676-9c6f-2b8f99ba14d5.png" alt="Notes from the Long Year cover" draggable="false"></div>
+        <div class="book-meta">
+          <h3 class="book-title">Notes from the Long Year</h3>
+          <div class="book-info"><span>2024</span><span class="dot"></span><span>Essays</span><span class="dot"></span><span>★ 4.7</span></div>
+          <a class="book-link" href="#events">Open discussion <span>→</span></a>
+        </div>
+      </article>
+      <article class="book" data-reveal style="--d:.16s">
+        <div class="book-cover"><img src="https://image.qwenlm.ai/public_source/b3e9ffb5-db45-4528-aed5-0b3ed970df22/15419af0d-bd08-4029-8ce3-725c1932860f.png" alt="The Weight of Small Hours cover" draggable="false"><span class="badge gold">Reader favourite</span></div>
+        <div class="book-meta">
+          <h3 class="book-title">The Weight of Small Hours</h3>
+          <div class="book-info"><span>2022</span><span class="dot"></span><span>Novel</span><span class="dot"></span><span>★ 4.9</span></div>
+          <a class="book-link" href="#events">Open discussion <span>→</span></a>
+        </div>
+      </article>
+      <article class="book" data-reveal style="--d:.24s">
+        <div class="book-cover"><img src="https://image.qwenlm.ai/public_source/b3e9ffb5-db45-4528-aed5-0b3ed970df22/1659f46bd-9e1f-405d-91ff-5783b5c388ac.png" alt="A Quiet Cartography cover" draggable="false"></div>
+        <div class="book-meta">
+          <h3 class="book-title">A Quiet Cartography</h3>
+          <div class="book-info"><span>2020</span><span class="dot"></span><span>Novel</span><span class="dot"></span><span>★ 4.6</span></div>
+          <a class="book-link" href="#events">Open discussion <span>→</span></a>
+        </div>
+      </article>
+      <article class="book" data-reveal style="--d:.32s">
+        <div class="book-cover"><img src="https://image.qwenlm.ai/public_source/b3e9ffb5-db45-4528-aed5-0b3ed970df22/1da4e307d-c07c-4c50-8385-10372ff233f1.png" alt="Signal and Ash cover" draggable="false"></div>
+        <div class="book-meta">
+          <h3 class="book-title">Signal &amp; Ash</h3>
+          <div class="book-info"><span>2018</span><span class="dot"></span><span>Debut</span><span class="dot"></span><span>★ 4.5</span></div>
+          <a class="book-link" href="#events">Open discussion <span>→</span></a>
+        </div>
+      </article>
+    </div>
+    <div class="shelf-progress"><i id="shelfBar"></i></div>
+  </div>
+</section>
+
+<!-- ============ AUTHOR ============ -->
+<section class="author-sec" id="author">
+  <div class="wrap author-grid">
+    <div class="a-sticky" data-reveal>
+      <div class="a-frame">
+        <div class="kb"><img src="https://image.qwenlm.ai/public_source/b3e9ffb5-db45-4528-aed5-0b3ed970df22/1da9e91d5-817a-42b7-b7bd-4ae16a67f1cc.png" alt="Portrait of author Michael Newman in his study"></div>
+        <div class="a-cap"><span>Michael Newman</span><span>The study, 2026</span></div>
+      </div>
+    </div>
+    <div class="a-bio">
+      <div class="kick" data-reveal><span>No. 02</span><span class="rule"></span><span>The Author</span></div>
+      <h2 class="s-title" style="margin:18px 0 32px" data-reveal>Writing the quiet hours since 2018.</h2>
+      <p data-reveal>Michael Newman writes about the lives that happen between headlines — the kitchens, waiting rooms and late trains where people quietly become themselves. His five books have been translated into thirty-one languages, but he insists the real work happens after the last page, in the hands of readers like you.</p>
+      <p data-reveal>The Reader Circle began in 2019 as a mailing list of forty-one strangers arguing about the ending of <em>Signal &amp; Ash</em>. It is now one of the largest author-led reading communities in the world — still run on the same rule Michael set on day one: <strong>no reading is too slow, and no question is too small.</strong></p>
+      <blockquote class="pull" data-reveal>“I write to find the people who read the way I do — slowly, and twice.”<small>— Michael Newman, The Margins, No. 112</small></blockquote>
+      <div class="timeline">
+        <div class="tl-row" data-reveal><div class="tl-year">2018</div><div><h4>Signal &amp; Ash</h4><p>Debut novel · shortlisted for the Guardian First Book Award</p></div></div>
+        <div class="tl-row" data-reveal><div class="tl-year">2020</div><div><h4>A Quiet Cartography</h4><p>Longlisted for the Booker Prize · 40 weeks on the bestseller list</p></div></div>
+        <div class="tl-row" data-reveal><div class="tl-year">2022</div><div><h4>The Weight of Small Hours</h4><p>National Book Critics Circle finalist · the Circle's most-read novel</p></div></div>
+        <div class="tl-row" data-reveal><div class="tl-year">2024</div><div><h4>Notes from the Long Year</h4><p>First essay collection · written entirely in the margins of his own drafts</p></div></div>
+        <div class="tl-row" data-reveal><div class="tl-year">2026</div><div><h4>The Glass Meridian</h4><p>Sixth book · currently being read, page by page, by the whole Circle</p></div></div>
+      </div>
+      <div class="awards" data-reveal>
+        <span class="award">Booker Longlist</span><span class="award">NBCC Finalist</span><span class="award">Guardian First Book</span><span class="award">31 Languages</span><span class="award">1.4M Copies</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CIRCLE ============ -->
+<section class="circle-sec" id="circle">
+  <div class="wrap circle-grid">
+    <div class="c-sticky">
+      <div class="kick" data-reveal><span>No. 03</span><span class="rule"></span><span>Inside the Circle</span></div>
+      <h2 class="s-title" data-reveal>Everything a serious reader secretly wants.</h2>
+      <p data-reveal>Six rituals, one rhythm. The Circle is designed like a good novel — layered, unhurried, and better in company.</p>
+      <a class="btn" href="#membership" data-reveal>See membership <span class="arr">→</span></a>
+    </div>
+    <div>
+      <div class="feat" data-reveal><div class="feat-no">/ 01</div><div><h3>The Monthly Edition</h3><p>A members-only annotated edition of the current book — Michael's margin notes, cut scenes, and the map of every draft that didn't survive.</p><div class="feat-tags"><span>PDF + EPUB</span><span>Margin notes</span><span>Cut scenes</span></div></div></div>
+      <div class="feat" data-reveal><div class="feat-no">/ 02</div><div><h3>Live Salons</h3><p>Twice-monthly video salons capped at forty seats, so every voice fits at the table. Recorded for members who read on a different clock.</p><div class="feat-tags"><span>40 seats</span><span>Recorded</span><span>Global times</span></div></div></div>
+      <div class="feat" data-reveal><div class="feat-no">/ 03</div><div><h3>The Margins</h3><p>Michael's Sunday letter — what he's reading, what he's ruining, and one question for the Circle to argue about all week.</p><div class="feat-tags"><span>Weekly</span><span>1,200 words</span><span>Always arguable</span></div></div></div>
+      <div class="feat" data-reveal><div class="feat-no">/ 04</div><div><h3>Reading Guides</h3><p>Chapter-by-chapter guides, timelines and discussion decks — written by Michael, used by 900+ local book clubs worldwide.</p><div class="feat-tags"><span>900+ clubs</span><span>Print-ready</span></div></div></div>
+      <div class="feat" data-reveal><div class="feat-no">/ 05</div><div><h3>First Edition Club</h3><p>Quarterly signed, numbered editions — 250 copies each, letterpressed covers, and your name printed in the acknowledgments.</p><div class="feat-tags"><span>250 copies</span><span>Signed</span><span>Numbered</span></div></div></div>
+      <div class="feat" data-reveal><div class="feat-no">/ 06</div><div><h3>The Annual Retreat</h3><p>One October weekend in the Hudson Valley: forty readers, one long table, and a manuscript read aloud before anyone else on earth.</p><div class="feat-tags"><span>Hudson Valley</span><span>40 readers</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BANNER ============ -->
+<section class="banner" aria-label="The annual salon retreat">
+  <img src="https://image.qwenlm.ai/public_source/b3e9ffb5-db45-4528-aed5-0b3ed970df22/113c052cd-0a5a-4707-8c42-2256f394a029.png" alt="Readers gathered around a candle-lit table at a Newman salon">
+  <div class="banner-card"><div class="wrap banner-in">
+    <div data-reveal>
+      <div class="kick"><span class="rule"></span><span>The October Salon · Applications open</span></div>
+      <h3>One long table. Forty readers. No small talk.</h3>
+      <p>Last year's retreat filled in 41 minutes. Members get priority — and the good chair by the window.</p>
+    </div>
+    <a class="btn btn-paper" href="#membership" data-reveal style="--d:.15s">Request a seat <span class="arr">→</span></a>
+  </div></div>
+</section>
+
+<!-- ============ VOICES ============ -->
+<section class="voices-sec" id="voices">
+  <div class="wrap">
+    <div class="s-head" data-reveal>
+      <div class="kick"><span>No. 04</span><span class="rule"></span><span>Reader Voices</span></div>
+      <div class="s-row">
+        <h2 class="s-title">Marginalia from the membership.</h2>
+        <p class="s-lede">Unedited, occasionally over-caffeinated notes from readers in the Circle.</p>
+      </div>
+    </div>
+    <div class="masonry">
+      <article class="voice dark" data-reveal><div class="stars">★★★★★</div><q>I've finished eleven books this year — more than the previous five combined. The salons turned reading back into a conversation I can't wait for.</q><div class="voice-who"><span class="av" style="background:var(--terra)">AO</span><div><b>Amara O.</b><span>Lagos · Member since 2021</span></div></div></article>
+      <article class="voice" data-reveal style="--d:.08s"><div class="stars">★★★★★</div><q>The annotated edition of The Weight of Small Hours changed how I read. Margin notes from Michael himself. Unreal.</q><div class="voice-who"><span class="av" style="background:var(--sage)">DK</span><div><b>Daniel K.</b><span>Berlin · Member since 2020</span></div></div></article>
+      <article class="voice" data-reveal style="--d:.16s"><div class="stars">★★★★★</div><q>I joined as a shy reader. The forty-seat salon format felt safe from the very first night — and I've made actual, real-life friends here.</q><div class="voice-who"><span class="av" style="background:var(--gold)">PS</span><div><b>Priya S.</b><span>Toronto · Member since 2022</span></div></div></article>
+      <article class="voice terra" data-reveal style="--d:.1s"><div class="stars" style="color:var(--paper)">★★★★★</div><q>It's the rare community that feels both intimate and world-class. Every detail, from the Sunday letters to the livestreams, is crafted.</q><div class="voice-who"><span class="av" style="background:var(--ink)">TR</span><div><b>Tomás R.</b><span>Lisbon · Member since 2019</span></div></div></article>
+      <article class="voice" data-reveal style="--d:.18s"><div class="stars">★★★★★</div><q>My book club died in the pandemic. The Circle gave it back to me — with twelve thousand extra members and a signed first edition on my shelf.</q><div class="voice-who"><span class="av" style="background:var(--plum)">HW</span><div><b>Hannah W.</b><span>Portland · Member since 2021</span></div></div></article>
+      <article class="voice" data-reveal style="--d:.26s"><div class="stars">★★★★★</div><q>The First Edition Club alone is worth it. My shelf is now the most photographed object in my apartment.</q><div class="voice-who"><span class="av" style="background:var(--ink2)">LM</span><div><b>Leo M.</b><span>Melbourne · Member since 2023</span></div></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MEMBERSHIP ============ -->
+<section class="member-sec dark" id="membership">
+  <div class="wrap">
+    <div class="s-head" data-reveal>
+      <div class="kick"><span>No. 05</span><span class="rule"></span><span>Membership</span></div>
+      <div class="s-row">
+        <h2 class="s-title">Choose your binding.</h2>
+        <div class="bill-toggle">
+          <span>Monthly</span>
+          <button class="switch" id="billSwitch" role="switch" aria-checked="false" aria-label="Toggle annual billing"><i></i></button>
+          <span>Annual</span>
+          <span class="save-chip">2 months free</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tiers">
+      <article class="tier" data-reveal>
+        <h3>Paperback</h3>
+        <p class="tier-desc">For the curious newcomer.</p>
+        <div class="price"><span class="cur">$</span><span class="price-num" data-m="0" data-y="0">0</span><span class="per">/ forever</span></div>
+        <div class="bill-note">No card required</div>
+        <ul>
+          <li>The Margins — weekly Sunday letter</li>
+          <li>Monthly community reading list</li>
+          <li>Public forum &amp; salon previews</li>
+          <li>Reading guides for one book</li>
+        </ul>
+        <button class="btn btn-paper tier-btn" data-tier="Paperback">Start free</button>
+      </article>
+
+      <article class="tier featured" data-reveal style="--d:.1s">
+        <span class="tier-flag">MOST READERS CHOOSE THIS</span>
+        <h3>Hardcover</h3>
+        <p class="tier-desc">The full Circle, every month.</p>
+        <div class="price"><span class="cur">$</span><span class="price-num" data-m="9" data-y="7">9</span><span class="per">/ month</span></div>
+        <div class="bill-note" data-note="billed monthly">billed monthly</div>
+        <ul>
+          <li>Everything in Paperback</li>
+          <li>Monthly annotated editions</li>
+          <li>Live salons, twice a month</li>
+          <li>Full salon archive &amp; all guides</li>
+          <li>Priority tickets to retreats</li>
+        </ul>
+        <button class="btn tier-btn" data-tier="Hardcover">Join Hardcover <span class="arr">→</span></button>
+      </article>
+
+      <article class="tier" data-reveal style="--d:.2s">
+        <h3>First Edition</h3>
+        <p class="tier-desc">For collectors &amp; completists.</p>
+        <div class="price"><span class="cur">$</span><span class="price-num" data-m="24" data-y="19">24</span><span class="per">/ month</span></div>
+        <div class="bill-note" data-note="billed monthly">billed monthly</div>
+        <ul>
+          <li>Everything in Hardcover</li>
+          <li>Quarterly signed, numbered editions</li>
+          <li>Margin exchange with Michael</li>
+          <li>Your name in the acknowledgments</li>
+          <li>First seat at the Annual Retreat</li>
+        </ul>
+        <button class="btn btn-paper tier-btn" data-tier="First Edition">Go First Edition</button>
+      </article>
+    </div>
+    <p class="member-foot">Cancel anytime · Keep every annotated edition forever · 14-day full refund</p>
+  </div>
+</section>
+
+<!-- ============ EVENTS ============ -->
+<section class="events-sec" id="events">
+  <div class="wrap">
+    <div class="s-head" data-reveal>
+      <div class="kick"><span>No. 06</span><span class="rule"></span><span>Upcoming Salons</span></div>
+      <div class="s-row">
+        <h2 class="s-title">Save your seat at the table.</h2>
+        <p class="s-lede">All times ET. Recordings land in the archive within 24 hours.</p>
+      </div>
+    </div>
+
+    <div class="event" data-reveal>
+      <div class="ev-date"><div class="m">SEP</div><div class="d">04</div></div>
+      <div class="ev-body"><h3>Live Salon — The Glass Meridian, Ch. 1–8</h3><div class="ev-meta"><span>7:00 PM</span><span class="ev-tag">Live salon</span><span>12 seats left</span></div></div>
+      <button class="rsvp">Reserve seat</button>
+    </div>
+    <div class="event" data-reveal>
+      <div class="ev-date"><div class="m">SEP</div><div class="d">17</div></div>
+      <div class="ev-body"><h3>Craft Workshop — Writing the Unsaid</h3><div class="ev-meta"><span>6:30 PM</span><span class="ev-tag green">Workshop</span><span>With Michael Newman</span></div></div>
+      <button class="rsvp">Reserve seat</button>
+    </div>
+    <div class="event" data-reveal>
+      <div class="ev-date"><div class="m">OCT</div><div class="d">02</div></div>
+      <div class="ev-body"><h3>Open Margin — Ask Me Anything</h3><div class="ev-meta"><span>8:00 PM</span><span class="ev-tag">AMA</span><span>Unlimited seats</span></div></div>
+      <button class="rsvp">Reserve seat</button>
+    </div>
+    <div class="event" data-reveal>
+      <div class="ev-date"><div class="m">OCT</div><div class="d">23</div></div>
+      <div class="ev-body"><h3>Anniversary Salon — Notes from the Long Year</h3><div class="ev-meta"><span>7:00 PM</span><span class="ev-tag green">Salon + toast</span><span>Members only</span></div></div>
+      <button class="rsvp">Reserve seat</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq-sec" id="faq">
+  <div class="wrap faq-grid">
+    <div>
+      <div class="kick" data-reveal><span>No. 07</span><span class="rule"></span><span>Questions</span></div>
+      <h2 class="s-title" style="margin-top:18px" data-reveal>Asked often, answered honestly.</h2>
+      <p class="s-lede" style="margin-top:20px" data-reveal>Anything else? Write to <strong>hello@newmanreaders.club</strong> — a human replies within a day, usually with a book recommendation attached.</p>
+    </div>
+    <div>
+      <div class="faq-item" data-reveal><button class="faq-q">How much time does the Circle take each month?<span class="ic">+</span></button><div class="faq-a"><p>About one book and two evenings. The annotated edition arrives on the 1st, salons run on the first and third Thursdays, and everything is recorded — slow reading is a virtue here, never a debt.</p></div></div>
+      <div class="faq-item" data-reveal><button class="faq-q">I haven't finished the current book. Can I still join salons?<span class="ic">+</span></button><div class="faq-a"><p>Absolutely. Every salon opens with a spoiler-free half-hour for readers still in progress, then a marked "spoiler bell" rings before we discuss the ending. No one has ever been shamed for reading slowly. House rule.</p></div></div>
+      <div class="faq-item" data-reveal><button class="faq-q">Are salons recorded if my timezone is against me?<span class="ic">+</span></button><div class="faq-a"><p>Yes — every session is recorded, transcribed, and posted to the archive within 24 hours, with timestamped chapters so you can jump straight to the arguments you care about.</p></div></div>
+      <div class="faq-item" data-reveal><button class="faq-q">Do signed First Editions ship internationally?<span class="ic">+</span></button><div class="faq-a"><p>To all 96 countries we currently read in, with tracked shipping included in the membership. Editions are numbered, letterpressed, and wrapped in paper Michael insists on choosing himself.</p></div></div>
+      <div class="faq-item" data-reveal><button class="faq-q">Can I cancel anytime?<span class="ic">+</span></button><div class="faq-a"><p>Anytime, in one click, no guilt trip. You keep every annotated edition and guide you've received, and your seat (and your margin notes) will be waiting if you return.</p></div></div>
+      <div class="faq-item" data-reveal><button class="faq-q">Do local chapters exist?<span class="ic">+</span></button><div class="faq-a"><p>Over 900 local clubs use our reading guides — from Lagos to Lisbon to Leeds. Hardcover members get a kit to start one: guide deck, name cards, and a very serious candle.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ JOIN ============ -->
+<section class="join-sec" id="join">
+  <div class="wm" aria-hidden="true">MN</div>
+  <div class="wrap">
+    <div class="kick" data-reveal><span class="rule"></span><span>The first letter is free</span></div>
+    <h2 class="join-title" data-reveal>Take your seat in the <em id="joinWord" data-text="margins.">margins.</em></h2>
+    <form class="join-form" id="joinForm" novalidate>
+      <input type="email" id="joinEmail" placeholder="you@somewhere-quiet.com" aria-label="Email address" autocomplete="email">
+      <button class="btn btn-paper" type="submit">Send my first letter <span class="arr">→</span></button>
+    </form>
+    <div class="join-err" id="joinErr"></div>
+    <div class="join-success" id="joinSuccess">
+      <div class="seal">MN</div>
+      <div><h4>Welcome to the margins.</h4><p>Your first letter arrives Sunday, 7:00 AM — read it slowly, preferably twice.</p></div>
+    </div>
+    <div class="join-perks" data-reveal>
+      <span>No spam, ever</span><span>One letter a week</span><span>Unsubscribe in one click</span>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="logo" href="#top" style="color:var(--paper)"><span class="logo-mark">MN</span></a>
+        <p>The official reader community of Michael Newman. Read slowly. Argue kindly. Write in the margins.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Explore</h5>
+        <a href="#shelf">The Shelf</a><a href="#author">The Author</a><a href="#circle">Inside the Circle</a><a href="#events">Salons</a><a href="#membership">Membership</a>
+      </div>
+      <div class="foot-col">
+        <h5>Elsewhere</h5>
+        <a href="#join">The Margins letter</a><a href="#">Instagram</a><a href="#">Substack</a><a href="#">Goodreads</a><a href="#">Bookshop.org</a>
+      </div>
+      <div class="foot-col">
+        <h5>Contact</h5>
+        <a href="mailto:hello@newmanreaders.club">hello@newmanreaders.club</a><a href="mailto:press@newmanreaders.club">Press inquiries</a><a href="mailto:clubs@newmanreaders.club">Start a local club</a><a href="#faq">FAQ</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Michael Newman · All stories reserved</span>
+      <span>Made with ink &amp; patience ❦ Privacy · Terms</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- toast ---------- */
+  var toastEl = document.getElementById('toast'), toastT;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastT);
+    toastT = setTimeout(function(){ toastEl.classList.remove('show'); }, 2800);
+  }
+
+  /* ---------- nav / progress ---------- */
+  var nav = document.getElementById('nav'), prog = document.getElementById('progress');
+  function onScroll(){
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    prog.style.transform = 'scaleX(' + (h > 0 ? window.scrollY / h : 0) + ')';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  document.getElementById('burger').addEventListener('click', function(){
+    document.body.classList.toggle('menu-open');
+  });
+  document.querySelectorAll('.mobile-menu a').forEach(function(a){
+    a.addEventListener('click', function(){ document.body.classList.remove('menu-open'); });
+  });
+
+  /* ---------- reveal observer ---------- */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:.15, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('[data-reveal]').forEach(function(el){ io.observe(el); });
+
+  /* ---------- counters ---------- */
+  function runCount(el){
+    var target = parseInt(el.getAttribute('data-count'), 10);
+    if(reduce){ el.textContent = target.toLocaleString('en-US'); return; }
+    var t0 = performance.now(), dur = 1800;
+    (function step(t){
+      var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * e).toLocaleString('en-US');
+      if(p < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+  var cio = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ runCount(e.target); cio.unobserve(e.target); }
+    });
+  }, {threshold:.5});
+  document.querySelectorAll('[data-count]').forEach(function(el){ cio.observe(el); });
+
+  /* ---------- scramble decode ---------- */
+  function scramble(el, delay){
+    var txt = el.getAttribute('data-text');
+    if(reduce){ el.textContent = txt; return; }
+    var glyphs = 'aeiourstnmlc·—*';
+    setTimeout(function(){
+      var t0 = performance.now(), dur = 1300;
+      (function tick(t){
+        var p = Math.min(1, (t - t0) / dur), solved = Math.floor(p * txt.length), out = '';
+        for(var i = 0; i < txt.length; i++){
+          out += i < solved ? txt[i] : (txt[i] === ' ' ? ' ' : glyphs[Math.floor(Math.random()*glyphs.length)]);
+        }
+        el.textContent = out;
+        if(p < 1) requestAnimationFrame(tick); else el.textContent = txt;
+      })(t0);
+    }, delay || 0);
+  }
+  scramble(document.getElementById('scrambleWord'), 700);
+  var jw = document.getElementById('joinWord');
+  var jio = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ scramble(jw, 100); jio.unobserve(jw); } });
+  }, {threshold:.6});
+  jio.observe(jw);
+
+  /* ---------- hero parallax covers ---------- */
+  var scatter = document.getElementById('scatter');
+  if(!reduce && window.matchMedia('(pointer:fine)').matches && scatter){
+    var cards = scatter.querySelectorAll('.pcard');
+    scatter.closest('.hero').addEventListener('mousemove', function(e){
+      var r = scatter.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      cards.forEach(function(c){
+        var d = parseFloat(c.getAttribute('data-depth')) || 12;
+        c.style.transform = 'translate(' + (x * d) + 'px,' + (y * d) + 'px)';
+      });
+    });
+  }
+
+  /* ---------- ticker duplicate ---------- */
+  var track = document.getElementById('tickerTrack');
+  track.innerHTML += track.innerHTML;
+
+  /* ---------- shelf scroller ---------- */
+  var shelf = document.getElementById('shelfRow'), bar = document.getElementById('shelfBar');
+  document.getElementById('shelfPrev').addEventListener('click', function(){ shelf.scrollBy({left:-320, behavior: reduce ? 'auto' : 'smooth'}); });
+  document.getElementById('shelfNext').addEventListener('click', function(){ shelf.scrollBy({left:320, behavior: reduce ? 'auto' : 'smooth'}); });
+  function shelfProg(){
+    var max = shelf.scrollWidth - shelf.clientWidth;
+    bar.style.width = Math.max(10, (shelf.scrollLeft / max) * 100) + '%';
+  }
+  shelf.addEventListener('scroll', shelfProg, {passive:true}); shelfProg();
+  var down = false, sx = 0, sl = 0;
+  shelf.addEventListener('pointerdown', function(e){ down = true; sx = e.pageX; sl = shelf.scrollLeft; shelf.classList.add('dragging'); });
+  window.addEventListener('pointermove', function(e){ if(down){ shelf.scrollLeft = sl - (e.pageX - sx); } });
+  window.addEventListener('pointerup', function(){ down = false; shelf.classList.remove('dragging'); });
+
+  /* ---------- billing toggle ---------- */
+  var sw = document.getElementById('billSwitch'), annual = false;
+  sw.addEventListener('click', function(){
+    annual = !annual;
+    sw.classList.toggle('on', annual);
+    sw.setAttribute('aria-checked', annual);
+    document.querySelectorAll('.price-num').forEach(function(p){
+      var v = annual ? p.getAttribute('data-y') : p.getAttribute('data-m');
+      p.classList.remove('flip'); void p.offsetWidth; p.classList.add('flip');
+      setTimeout(function(){ p.textContent = v; }, reduce ? 0 : 200);
+    });
+    document.querySelectorAll('.bill-note[data-note]').forEach(function(n){
+      n.textContent = annual ? 'billed annually · 2 months free' : 'billed monthly';
+    });
+    toast(annual ? 'Annual billing — two months on the house ❦' : 'Back to monthly billing');
+  });
+
+  /* ---------- tier buttons ---------- */
+  document.querySelectorAll('.tier-btn').forEach(function(b){
+    b.addEventListener('click', function(){
+      toast('Opening checkout — ' + b.getAttribute('data-tier') + ' tier…');
+    });
+  });
+
+  /* ---------- RSVP ---------- */
+  document.querySelectorAll('.rsvp').forEach(function(b){
+    b.addEventListener('click', function(){
+      var on = b.classList.toggle('reserved');
+      b.textContent = on ? 'Seat reserved ✓' : 'Reserve seat';
+      toast(on ? 'Seat reserved — see you at the salon ❦' : 'Reservation released');
+    });
+  });
+
+  /* ---------- FAQ accordion ---------- */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q'), a = item.querySelector('.faq-a');
+    q.addEventListener('click', function(){
+      var open = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function(o){
+        o.classList.remove('open'); o.querySelector('.faq-a').style.maxHeight = '0px';
+      });
+      if(!open){
+        item.classList.add('open');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+
+  /* ---------- join form ---------- */
+  var form = document.getElementById('joinForm'), email = document.getElementById('joinEmail'),
+      err = document.getElementById('joinErr'), success = document.getElementById('joinSuccess');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = email.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){
+      form.classList.remove('error'); void form.offsetWidth; form.classList.add('error');
+      err.textContent = '❦ That address doesn\u2019t look quite right — one more try?';
+      return;
+    }
+    err.textContent = '';
+    form.style.display = 'none';
+    success.classList.add('show');
+    toast('First letter on its way to ' + v);
+  });
+})();
+</script>
+</body>
+</html>
